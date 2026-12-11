@@ -135,3 +135,11 @@ The save and checksum flags are only written in the three places above: startup 
 3. **Patch 2:** find code that references `I_am_such_a_cheater`. The same function starts with `mov byte ptr [rcx+0A1h], 1` and ends by storing a string-compare result to `[rdi+0A1h]`.
 4. **Sanity check:** the assert string `pAchievementsManager->IsAchievementsOk() == IsValid` leads to code that calls `IsAchievementsOk()`. Confirm that it still checks `+0xA3`, `+0xA1`, `+0xA2` and the two debug flags.
 5. Update `Original` and `Patched` in `$Patches` in `AchievementsEnabler.ps1`, test on a copy with `-ExePath <copy> -SkipMod`, and add the new version to the table above.
+
+## Publishing a new version
+
+1. Raise `$ToolVersion` in `AchievementsEnabler.ps1` and push.
+2. On GitHub, open **Releases > Draft a new release**. Create a new tag such as `v1.2.0` and publish.
+3. The **Release ZIP** workflow (`.github/workflows/release.yml`) builds `AchievementsEnabler.zip` from that tag and attaches it to the release within a minute or two. Don't attach a ZIP by hand.
+
+The README's download link always points to the `AchievementsEnabler.zip` of the latest release.

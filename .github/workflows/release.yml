@@ -1,0 +1,41 @@
+# Builds AchievementsEnabler.zip and attaches it to every published release,
+# so the README link .../releases/latest/download/AchievementsEnabler.zip
+# always gives the newest version.
+name: Release ZIP
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build AchievementsEnabler.zip
+        run: |
+          git archive --format=zip --prefix=AchievementsEnabler/ -o AchievementsEnabler.zip HEAD \
+            AchievementsEnabler.ps1 Install.cmd Restore.cmd README.md LICENSE
+
+      - name: Check the ZIP
+        run: |
+          mkdir check && unzip -q AchievementsEnabler.zip -d check
+          cd check/AchievementsEnabler
+          # cmd and PowerShell files must have Windows line endings
+          for f in Install.cmd Restore.cmd AchievementsEnabler.ps1; do
+            if [ "$(tr -cd '\r' < "$f" | wc -c)" -ne "$(wc -l < "$f")" ]; then echo "::error::$f has LF line endings"; exit 1; fi
+          done
+          # PowerShell 5.1 misreads non-ASCII text in a file without BOM
+          if LC_ALL=C grep -q '[^[:print:][:space:]]' AchievementsEnabler.ps1; then
+            echo "::error::AchievementsEnabler.ps1 has non-ASCII characters"; exit 1
+          fi
+          ls -l
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" AchievementsEnabler.zip --clobber --repo "${{ github.repository }}"
