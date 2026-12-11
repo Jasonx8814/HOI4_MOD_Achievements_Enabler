@@ -34,6 +34,8 @@ A launcher mod alone can't do this, because the "your game is modded" check is i
    ```
 This repository contains no Paradox files. The script patches and reads your own copy of the game.
 
+Technical details, including what exactly the patch changes and how to update it for new game versions: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+
 ## Install
 
 1. Download [AchievementsEnabler.zip](https://github.com/Jasonx8814/HOI4_MOD_Achievements_Enabler/releases/latest/download/AchievementsEnabler.zip) (all versions are under **Releases** on the right side of this page).
@@ -55,10 +57,6 @@ If an update changes the code the patch looks for, the script stops and leaves t
 - All players need the same game version and the same mod list, including Achievements Enabler, because the mod changes the game checksum.
 - Achievements are checked and awarded to each player separately. Everyone who wants achievements runs `Install.cmd` on their own PC. A player who only has the mod, without the exe patch, won't get any.
 - Have the host install it too.
-
-## Upgrading from "Achievements Anywhere"
-
-Version 1.0.0 was called Achievements Anywhere. Run the new `Install.cmd`: it removes the old mod and installs Achievements Enabler. Then, in the launcher, remove the old mod from your playset if it's still listed and add **Achievements Enabler**.
 
 ## Uninstall
 
