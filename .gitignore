@@ -1,0 +1,11 @@
+# Never commit Paradox's files or anything made from them
+*.exe
+*.achievements_backup
+*.achievements_tmp
+common/
+descriptor.mod
+*.mod
+
+# Release archives
+*.zip
+dist/
